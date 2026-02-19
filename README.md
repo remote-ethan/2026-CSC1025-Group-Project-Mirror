@@ -4,7 +4,7 @@
 
 - **Ethan Conroy** ethan.conroy2@mail.dcu.ie
 - **Elvan Senel** elvan.senel2@mail.dcu.ie
-- **Third person** email
+- **Samuel Manning** samuel.manning2@mail.dcu.ie
 
 L114
 CSC1035 Developing Internet Applications
