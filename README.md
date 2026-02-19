@@ -3,7 +3,7 @@
 ## Members
 
 - **Ethan Conroy** ethan.conroy2@mail.dcu.ie
-- **Second person** email
+- **Elvan Senel** elvan.senel2@mail.dcu.ie
 - **Third person** email
 
 L114
