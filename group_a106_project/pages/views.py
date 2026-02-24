@@ -10,6 +10,7 @@ def index(request, pagename=''):
     pg = Page.objects.get(permalink=pagename)
     context = {
     	'title': pg.title,
-        'content': pg.bodytext
+        'content': pg.bodytext,
+        'page_list': Page.objects.all(),
     }
-    return render(request, 'base.html', context)
+    return render(request, 'pages/page.html', context)

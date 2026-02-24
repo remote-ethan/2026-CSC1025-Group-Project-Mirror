@@ -3,8 +3,11 @@
 <html>
 	<head>
 		<meta charset="UTF-8">
+	  {% block title %}
 		<title>Basic Site Template</title>
+		{% endblock title %}
 		<link href="{% static 'main.css' %}" rel="stylesheet" type="text/css">
+		<link href="{% static 'favicon.ico' %}" rel="icon" type="image/x-icon">
 	</head>
 	<body>
 	<div id="wrapper">
@@ -14,14 +17,16 @@
 		</header>
 		<aside id="leftsidebar">
 			<nav id="nav">
-			<ul><li>Menu 1</li><li>Menu 2</li><li>Menu 3</li></ul>
+			<ul>{% block sidenav %}<li>Menu 1</li><li>Menu 2</li><li>Menu 3</li>{% endblock sidenav %}</ul>
 			</nav>
 		</aside>
 		<section id="main">
-			<h1>{{ title }}</h1>
-			{% autoescape off %}
-			<p>{{ content}}</p>
-			{% endautoescape %}
+			{% block main_content %}
+				<h1>{{ title }}</h1>
+				{% autoescape off %}
+				<p>{{ content}}</p>
+				{% endautoescape %}
+			{% endblock main_content %}
 		</section>
 		<footer id="footer">Copyright &copy; 2026 Group_A106</footer>
 	</div>
