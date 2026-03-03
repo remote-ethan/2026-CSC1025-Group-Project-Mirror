@@ -5,6 +5,12 @@ from . models import Page
 
 # Create your views here.
 
-def index(request):
-  pg = Page.objects.get(permalink='/')
-  return HttpResponse(pg.bodytext)
+def index(request, pagename=''):
+    pagename = '/' + pagename
+    pg = Page.objects.get(permalink=pagename)
+    context = {
+    	'title': pg.title,
+        'content': pg.bodytext,
+        'page_list': Page.objects.all(),
+    }
+    return render(request, 'pages/page.html', context)
