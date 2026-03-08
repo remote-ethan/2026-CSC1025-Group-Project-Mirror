@@ -17,7 +17,7 @@
         <div id="topbanner"><img src="{% static 'banner.png' %}" width="798" height="114" alt="Banner"/></div>
       </header>
 
-      <aside id="leftsidebar">
+      <aside id="navbar">
         <nav id="nav">
           <ul>
             {% block sidenav %}
@@ -26,6 +26,8 @@
               <li><a href="/team/">Team</a></li>
               <li><a href="/prices/">Prices</a></li>
             {% endblock sidenav %}
+					<li><a href="/contact">Request Further Information</a></li>
+
           </ul>
         </nav>
       </aside>
