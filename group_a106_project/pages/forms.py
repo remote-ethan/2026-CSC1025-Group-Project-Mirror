@@ -9,4 +9,4 @@ class InformationRequestForm(forms.Form):
     name = forms.CharField(max_length=100)
     email = forms.EmailField()
     topic = forms.ChoiceField(choices=TOPICS)
-    message = forms.Textarea()
+    message = forms.CharField(widget=forms.Textarea) # issue with the message here

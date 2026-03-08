@@ -1,9 +1,8 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponseRedirect
 from django.core.mail import send_mail, get_connection
-from django.shortcuts import get_object_or_404
 
-from .models import Page, Price
+from .models import Page, Price, Reference
 from .forms import InformationRequestForm
 
 
@@ -14,6 +13,7 @@ def index(request, pagename="home"):
         "title": pg.title,
         "content": pg.bodytext,
         "page_list": Page.objects.all(),
+        "references": pg.references.all(),  # being ordered in models
     }
     return render(request, "pages/page.html", context)
 
@@ -34,10 +34,10 @@ def contact(request):
 			cd = form.cleaned_data
 			con = get_connection('django.core.mail.backends.console.EmailBackend')
 			send_mail(
-				cd['subject'],
+				'Information Request', #subject field caused erros, hardcoding it
 				cd['message'],
 				cd.get('email', 'noreply@dcu.ie'),
-				['student@dcu.ie'], # change this
+				['ethan.conroy2@mail.dcu.ie'], 
 				connection=con
 			)
 			return HttpResponseRedirect('/contact?submitted=True')
@@ -51,3 +51,11 @@ def contact(request):
 		'submitted': submitted
 	}
 	return render(request, 'pages/contact.html', context)
+
+def references(request):
+    context = {
+        'title': 'References',
+        'references': Reference.objects.order_by('order'), 
+        'page_list': Page.objects.all(),
+    }
+    return render(request, 'pages/references.html', context)

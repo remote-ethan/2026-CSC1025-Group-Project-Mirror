@@ -1,18 +1,18 @@
 from django.db import models
 
 class Reference(models.Model):
+    order = models.PositiveIntegerField(default=0)  # we set this manually
     authors = models.CharField(max_length=300)
     year = models.IntegerField()
     title = models.CharField(max_length=300)
     source = models.CharField(max_length=300)
     url = models.URLField(blank=True)
-    pages = models.ManyToManyField('Page', related_name='references', blank=True)
+
+    class Meta:  # check django documentation to make sure this works
+        ordering = ['order']
 
     def __str__(self):
-        return self.title
-
-    class Meta:
-        ordering = ['authors']
+        return f"[{self.order}] {self.title}"
 
 class Author(models.Model):
     first_name = models.CharField(max_length=100)
@@ -20,7 +20,7 @@ class Author(models.Model):
     affiliation = models.CharField(   
         max_length=200,
         blank=True,
-        help_text="Organisation or institution (optional)"
+        help_text="Organisation or institution"
     )
     email = models.EmailField(blank=True)
 
@@ -36,7 +36,8 @@ class Page(models.Model):
         related_name='pages',
         blank=True,
         help_text="Select one or more authors for this page"
-    )
+)
+    references = models.ManyToManyField('Reference', related_name='pages', blank=True)
     
 
     def __str__(self):
