@@ -14,6 +14,7 @@ def index(request, pagename="home"):
         "content": pg.bodytext,
         "page_list": Page.objects.all(),
         "references": pg.references.all(),  # being ordered in models
+        "page_authors": pg.authors.order_by('last_name'),
     }
     return render(request, "pages/page.html", context)
 
