@@ -8,22 +8,22 @@
     <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
 </head>
 <body>
-    <header id="header">
-        <div id="logo"><img src="{% static 'logo.png' %}" alt="Logo"/></div>
-        <div id="topbanner"><img src="{% static 'banner.png' %}" alt="Banner"/></div>
-        <div id="site-title">
-            <h1>AgriCompare</h1>
-        </div>
-        <nav id="topnav">
-            <ul>
-                {% for page in page_list %}
-                <li><a href="{{ page.permalink }}">{{ page.title }}</a></li>
-                {% endfor %}
-                <li><a href="{% url 'prices' %}">Prices</a></li>
-                <li><a href="{% url 'contact' %}">Request For Information</a></li>
-            </ul>
-        </nav>
-    </header>
+  <header id="header">
+      <div id="logo"><img src="{% static 'logo.png' %}" alt="Logo"/></div>
+      <div id="topbanner"><img src="{% static 'banner.png' %}" alt="Banner"/></div>
+      <div id="site-title">
+          <h1>AgriCompare</h1>
+      </div>
+      <nav id="topnav">
+          <ul>
+              {% for page in page_list %}
+              <li><a href="{{ page.permalink }}">{{ page.title }}</a></li>
+              {% endfor %}
+              <li><a href="{% url 'prices' %}">Prices</a></li>
+              <li><a href="{% url 'contact' %}">Request For Information</a></li>
+          </ul>
+      </nav>
+  </header>
 
     <main id="main">
         {% block main_content %}

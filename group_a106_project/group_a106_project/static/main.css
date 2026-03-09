@@ -76,9 +76,14 @@ body {
 }
 
 #logo {
-    height: 20px;
     position: relative;
     z-index: 1;
+    height: 80px;
+}
+
+#logo img {
+    height: 100%;
+    width: auto;
 }
 
 #topbanner {
