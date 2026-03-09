@@ -7,10 +7,11 @@ body {
 }
 
 #header {
-    background: linear-gradient(90deg, #1b5e20, #2e7d32);
+    background: linear-gradient(90deg, #1c521f, #2e7d32);
     color: white;
     padding: 1rem 2rem;
     display: flex;
+    text-align: center;
     flex-direction: column;
     gap: 0.5rem;
 }
@@ -20,10 +21,12 @@ body {
     font-size: 1.5rem;
     color: white;
 }
+
 #topnav ul {
     list-style: none;
     margin: 0;
     padding: 0;
+    padding-left: 23vw;
     display: flex;
     gap: 1.5rem;
     flex-wrap: wrap;
