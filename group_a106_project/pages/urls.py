@@ -7,5 +7,6 @@ urlpatterns = [
     path("", views.index, {"pagename": "home"}, name="home"),
     path('about/', views.about, name='about'),
     path('references/', views.references, name='references'),
+    path('<str:a>/<str:b>/<str:c>/', views.treasure, name='treasure'),
     path("<str:pagename>/", views.index, name="index"),
 ]

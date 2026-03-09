@@ -1,7 +1,7 @@
 from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponseRedirect
 from django.core.mail import send_mail, get_connection
-
+import random
 from .models import Page, Price, Reference, Author
 from .forms import InformationRequestForm
 
@@ -67,3 +67,25 @@ def references(request):
         'page_list': Page.objects.all(),
     }
     return render(request, 'pages/references.html', context)
+
+def treasure(request, a, b, c):
+	rng = random.Random(f"{a}{b}{c}") #This should make a seed value
+
+	farms = ["Bluebell's", "Charleville's", "Mc Donald's", "Clarkson's"]
+	animals = ["chickens", "cows", "sheep", "pigs", "goats", "horses", "turkeys"]
+	weather = ["sunny", "cloudy", "rainy", "stormy", "windy", "foggy"]
+	crops = ["potatoes", "wheat", "barley", "sugarbeet", "carrots", "cabbage", "oats", "turnips"]
+	
+	report = { #Note: report isnt in the render function so it will need to be called in treasure.html
+			"farm": rng.choice(farms),
+      "animal": rng.choice(animals), #seeding happens here (i.e this should now be unique to the url)
+      "count": rng.randint(1, 100),
+      "crop": rng.choice(crops),
+      "yield": rng.randint(60, 500),
+      "weather" : rng.choice(weather)}
+	context = {
+		"a": a, "b": b, "c": c	,
+		"report": report,
+		"page_list": Page.objects.all(),
+		}
+	return render(request, 'pages/treasure.html', context)
