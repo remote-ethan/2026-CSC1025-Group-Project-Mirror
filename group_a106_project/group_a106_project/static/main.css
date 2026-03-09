@@ -19,6 +19,8 @@ body {
     text-align: center;
     flex-direction: column;
     gap: 0.5rem;
+    position: relative;
+    overflow: hidden; 
 }
 
 #site-title h1 {
@@ -272,6 +274,19 @@ tbody tr:hover {
     height: 20px;
 }
 
-#topbanner{
-    height:4.5vh;
+#topbanner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.15; 
+    z-index: 0;
+}
+
+#topbanner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
