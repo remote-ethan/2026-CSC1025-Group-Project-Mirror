@@ -267,3 +267,11 @@ tbody tr:hover {
     font-size: 1rem;
     color: #52606d;
 }
+
+#logo {
+    height: 20px;
+}
+
+#topbanner{
+    height:4.5vh;
+}
