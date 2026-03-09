@@ -1,6 +1,6 @@
 {% load static %}
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8">
     {% block title %}
@@ -12,14 +12,19 @@
 
   <body>
     <div id="wrapper">
-      <header id="header">
-        <div id="logo"><img src="{% static 'logo.png' %}" alt="Logo"/></div>
-        <div id="topbanner"><img src="{% static 'banner.png' %}" width="798" height="114" alt="Banner"/></div>
-      </header>
 
-      <aside id="leftsidebar">
+      <header id="header">
+        <div class="header-top">
+          <div id="logo">
+            <img src="{% static 'logo.png' %}" alt="Logo">
+          </div>
+          <div id="topbanner">
+            <img src="{% static 'banner.png' %}" width="798" height="114" alt="Banner">
+          </div>
+        </div>
+
         <nav id="nav">
-          <ul>
+          <ul class="nav-list">
             {% block sidenav %}
               <li><a href="/">Home</a></li>
               <li><a href="/about/">About</a></li>
@@ -28,18 +33,21 @@
             {% endblock sidenav %}
           </ul>
         </nav>
-      </aside>
+      </header>
 
-      <section id="main">
+      <main id="main">
         {% block main_content %}
           <h1>{{ title }}</h1>
           {% autoescape off %}
             <p>{{ content }}</p>
           {% endautoescape %}
         {% endblock main_content %}
-      </section>
+      </main>
 
-      <footer id="footer">Copyright &copy; 2026 Group_A106</footer>
+      <footer id="footer">
+        <p>Copyright &copy; 2026 Group_A106</p>
+      </footer>
+
     </div>
   </body>
 </html>

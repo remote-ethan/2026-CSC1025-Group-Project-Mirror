@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>Prices</title>
+{% endblock title %}
+
+{% block main_content %}
+<h1>Prices</h1>
+
+{% if prices %}
+  <table>
+    <tr>
+      <th>Country</th>
+      <th>Resource</th>
+      <th>Price</th>
+      <th>Year</th>
+    </tr>
+    {% for p in prices %}
+    <tr>
+      <td>{{ p.country }}</td>
+      <td>{{ p.resource }}</td>
+      <td>{{ p.price }}</td>
+      <td>{{ p.year }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p>No prices found.</p>
+{% endif %}
+{% endblock main_content %}
