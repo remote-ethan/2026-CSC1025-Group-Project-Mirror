@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponseRedirect
 from django.core.mail import send_mail, get_connection
 
-from .models import Page, Price, Reference
+from .models import Page, Price, Reference, Author
 from .forms import InformationRequestForm
 
 
@@ -18,6 +18,13 @@ def index(request, pagename="home"):
     }
     return render(request, "pages/page.html", context)
 
+def about(request):
+    context = {
+        'title': 'About',
+        'authors': Author.objects.order_by('last_name'),
+        'page_list': Page.objects.all(),
+    }
+    return render(request, 'pages/about.html', context)
 
 def prices(request):
     context = {
