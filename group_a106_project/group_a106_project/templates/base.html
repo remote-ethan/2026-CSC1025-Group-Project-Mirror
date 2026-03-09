@@ -14,17 +14,13 @@
     <div id="wrapper">
 
       <header id="header">
-        <div class="header-top">
-          <div id="logo">
-            <img src="{% static 'logo.png' %}" alt="Logo">
-          </div>
-          <div id="topbanner">
-            <img src="{% static 'banner.png' %}" width="798" height="114" alt="Banner">
-          </div>
-        </div>
+        <div id="logo"><img src="{% static 'logo.png' %}" alt="Logo"/></div>
+        <div id="topbanner"><img src="{% static 'banner.png' %}" width="798" height="114" alt="Banner"/></div>
+      </header>
 
+      <aside id="leftsidebar">
         <nav id="nav">
-          <ul class="nav-list">
+          <ul>
             {% block sidenav %}
               <li><a href="/">Home</a></li>
               <li><a href="/about/">About</a></li>
@@ -33,7 +29,7 @@
             {% endblock sidenav %}
           </ul>
         </nav>
-      </header>
+      </aside>
 
       <main id="main">
         {% block main_content %}
