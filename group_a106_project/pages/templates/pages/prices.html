@@ -1,0 +1,34 @@
+{% extends "pages/page.html" %}
+
+{% block main_content %}
+<div class="prices-wrapper">
+  <div class="prices-card">
+    <h1>Prices</h1>
+
+    {% if prices %}
+      <table class="prices-table">
+        <thead>
+          <tr>
+            <th>Country</th>
+            <th>Resource</th>
+            <th>Price</th>
+            <th>Year</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in prices %}
+          <tr>
+            <td>{{ p.country }}</td>
+            <td>{{ p.resource }}</td>
+            <td class="price-cell">€{{ p.price|floatformat:2 }}</td>
+            <td class="year-cell">{{ p.year }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="no-prices">No prices found.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock main_content %}
