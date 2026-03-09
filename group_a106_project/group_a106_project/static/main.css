@@ -11,37 +11,6 @@ body {
     color: #1f2933;
 }
 
-<<<<<<< HEAD
-/* ======================
-   Header + Navbar
-====================== */
-
-#header {
-    background: linear-gradient(90deg, #1b5e20, #2e7d32);
-    color: white;
-    padding: 1rem 2rem 0 2rem;
-}
-
-.header-top {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-}
-
-/* Solid navbar bar */
-#nav {
-    background-color: #145a18;
-    padding: 0.75rem 2rem;
-    margin-left: -2rem;
-    margin-right: -2rem;
-}
-
-.nav-list {
-    list-style: none;
-    display: flex;
-    gap: 2rem;
-    padding: 0;
-=======
 #header {
     background: linear-gradient(90deg, #1c521f, #2e7d32);
     color: white;
@@ -53,30 +22,11 @@ body {
 }
 
 #site-title h1 {
->>>>>>> 4d81ec13afa82ab60f967d7fa7381c6df25d6c2a
     margin: 0;
     font-size: 1.5rem;
     color: white;
 }
 
-<<<<<<< HEAD
-.nav-list li {
-    margin: 0;
-}
-
-.nav-list a {
-    color: white;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 1rem;
-    padding: 0.5rem 0.75rem;
-    border-radius: 6px;
-    transition: background 0.2s ease;
-}
-
-.nav-list a:hover {
-    background-color: rgba(255,255,255,0.2);
-=======
 #topnav ul {
     list-style: none;
     margin: 0;
@@ -97,7 +47,6 @@ body {
 
 #topnav ul li a:hover {
     background-color: rgba(255, 255, 255, 0.2);
->>>>>>> 4d81ec13afa82ab60f967d7fa7381c6df25d6c2a
 }
 
 /* ======================
