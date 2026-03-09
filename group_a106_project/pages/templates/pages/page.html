@@ -1,15 +1,33 @@
 {% extends "base.html" %}
-
-{% block sidenav %}
-	{% for page in page_list %}
-		<li><a href="{{ page.permalink }}">{{ page.title }}</a></li>
-	{% endfor %}
-{% endblock sidenav %}
-
 {% block main_content %}
-	<h1>Welcome to the {{ title }} page!</h1>
-	<p>We're now using the page template.</p>
-	{% autoescape off %}
-	<p>{{ content }}</p>
-	{% endautoescape %}
-{% endblock main_content %}
+{% autoescape off %}{{ content }}{% endautoescape %}
+
+{% if page_authors %}
+<aside class="page-meta">
+  <h3>Authors</h3>
+  <ul>
+    {% for author in page_authors %}
+      <li>{{ author.last_name }}, {{ author.first_name }}
+        {% if author.affiliation %} — {{ author.affiliation }}{% endif %} <!-- Adding this so we dont need affilation-->
+      </li>
+    {% endfor %}
+  </ul>
+</aside>
+{% endif %}
+
+{% if references %}
+<aside class="page-meta">
+  <h3>References</h3>
+  <ol>
+    {% for ref in references %}
+      <li>
+        {{ ref.authors }} ({{ ref.year }}).
+        <em>{{ ref.title }}</em>.
+        {{ ref.source }}.
+        {% if ref.url %}<a href="{{ ref.url }}">{{ ref.url }}</a>{% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</aside>
+{% endif %}
+{% endblock %}
