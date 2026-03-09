@@ -271,7 +271,7 @@ tbody tr:hover {
 }
 
 .price-cell {
-    text-align: right;
+    text-align: left;
     font-weight: 600;
     color: #1b5e20;
 }
