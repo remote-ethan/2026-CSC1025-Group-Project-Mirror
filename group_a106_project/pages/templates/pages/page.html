@@ -1,45 +1,33 @@
-{% load static %}
-<!doctype html>
-<html>
-  <head>
-    <meta charset="UTF-8">
-    {% block title %}
-      <title>Group A106</title>
-    {% endblock title %}
-    <link href="{% static 'main.css' %}" rel="stylesheet" type="text/css">
-    <link href="{% static 'favicon.ico' %}" rel="icon" type="image/x-icon">
-  </head>
+{% extends "base.html" %}
+{% block main_content %}
+{% autoescape off %}{{ content }}{% endautoescape %}
 
-  <body>
-    <div id="wrapper">
-      <header id="header">
-        <div id="logo"><img src="{% static 'logo.png' %}" alt="Logo"/></div>
-        <div id="topbanner"><img src="{% static 'banner.png' %}" width="798" height="114" alt="Banner"/></div>
-      </header>
+{% if page_authors %}
+<aside class="page-meta">
+  <h3>Authors</h3>
+  <ul>
+    {% for author in page_authors %}
+      <li>{{ author.last_name }}, {{ author.first_name }}
+        {% if author.affiliation %} — {{ author.affiliation }}{% endif %} <!-- Adding this so we dont need affilation-->
+      </li>
+    {% endfor %}
+  </ul>
+</aside>
+{% endif %}
 
-      <aside id="leftsidebar">
-        <nav id="nav">
-          <ul>
-            {% block sidenav %}
-              {% for page in page_list %}
-                <li><a href="{{ page.permalink }}">{{ page.title }}</a></li>
-              {% endfor %}
-              <li><a href="/prices/">Prices</a></li>
-            {% endblock sidenav %}
-          </ul>
-        </nav>
-      </aside>
-
-      <section id="main">
-        {% block main_content %}
-          <h1>{{ title }}</h1>
-          {% autoescape off %}
-            <p>{{ content }}</p>
-          {% endautoescape %}
-        {% endblock main_content %}
-      </section>
-
-      <footer id="footer">Copyright &copy; 2026 Group_A106</footer>
-    </div>
-  </body>
-</html>
+{% if references %}
+<aside class="page-meta">
+  <h3>References</h3>
+  <ol>
+    {% for ref in references %}
+      <li>
+        {{ ref.authors }} ({{ ref.year }}).
+        <em>{{ ref.title }}</em>.
+        {{ ref.source }}.
+        {% if ref.url %}<a href="{{ ref.url }}">{{ ref.url }}</a>{% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</aside>
+{% endif %}
+{% endblock %}
