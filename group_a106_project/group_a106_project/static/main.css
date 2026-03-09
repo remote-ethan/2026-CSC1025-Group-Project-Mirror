@@ -1,8 +1,8 @@
 @charset "utf-8";
 
-/* ======================
-   Base Layout
-====================== */
+html {
+    overflow-y: scroll;
+}
 
 body {
     margin: 0;
@@ -16,45 +16,62 @@ body {
     color: white;
     padding: 1rem 2rem;
     display: flex;
-    text-align: center;
     flex-direction: column;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: center;
+}
+
+#site-title {
+    width: 100%;
+    text-align: center;
 }
 
 #site-title h1 {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     color: white;
+}
+
+#topnav {
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
 
 #topnav ul {
     list-style: none;
     margin: 0;
     padding: 0;
-    padding-left: 23vw;
     display: flex;
-    gap: 1.5rem;
+    gap: 1.25rem;
     flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+#topnav ul li {
+    margin: 0;
+    padding: 0;
 }
 
 #topnav ul li a {
     color: white;
     text-decoration: none;
     font-weight: 500;
-    padding: 0.3rem 0.6rem;
-    border-radius: 4px;
+    padding: 0.45rem 0.8rem;
+    border-radius: 6px;
+    display: inline-block;
+    transition: background-color 0.2s ease;
 }
 
 #topnav ul li a:hover {
     background-color: rgba(255, 255, 255, 0.2);
 }
 
-/* ======================
-   Main Layout
-====================== */
-
 #main {
     padding: 2rem;
+    min-height: 60vh;
 }
 
 footer {
@@ -64,10 +81,6 @@ footer {
     padding: 1rem;
     margin-top: 3rem;
 }
-
-/* ======================
-   Grid + Cards
-====================== */
 
 .container {
     max-width: 1200px;
@@ -121,36 +134,12 @@ footer {
     border-radius: 20px;
 }
 
-/* ======================
-   Responsive
-====================== */
-
-@media (max-width: 900px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .header-top {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .nav-list {
-        flex-wrap: wrap;
-        gap: 1rem;
-    }
-}
-
-/* ======================
-   General Table Styling
-====================== */
-
 table {
     width: 100%;
     border-collapse: collapse;
     font-family: Arial, sans-serif;
     background-color: #ffffff;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     border-radius: 8px;
     overflow: hidden;
 }
@@ -160,7 +149,8 @@ thead {
     color: white;
 }
 
-th, td {
+th,
+td {
     padding: 14px 16px;
     text-align: left;
 }
@@ -191,10 +181,6 @@ tbody tr:hover {
 .year {
     text-align: center;
 }
-
-/* ======================
-   Prices Page Styling
-====================== */
 
 .prices-wrapper {
     display: flex;
@@ -266,4 +252,42 @@ tbody tr:hover {
     margin: 0;
     font-size: 1rem;
     color: #52606d;
+}
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    #topnav ul {
+        gap: 0.75rem;
+    }
+
+    #main {
+        padding: 1.25rem;
+    }
+
+    .prices-card {
+        padding: 1.25rem;
+    }
+
+    .prices-card h1 {
+        font-size: 2rem;
+    }
+}
+.btn-green {
+    display: inline-block;
+    background: linear-gradient(90deg, #1c521f, #2e7d32);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.7rem 1.2rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-green:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
 }
