@@ -58,7 +58,7 @@ def contact(request):
 		'form': form,
 		'page_list': Page.objects.all(),
 		'submitted': submitted,
-		"references": Reference.objects.filter(order__in=[19, 20, 21]),
+		"references": Reference.objects.filter(order__in=[21]),
 	}
 	return render(request, 'pages/contact.html', context)
 
@@ -89,5 +89,6 @@ def treasure(request, a, b, c):
 		"a": a, "b": b, "c": c	,
 		"report": report,
 		"page_list": Page.objects.all(),
+		"references": Reference.objects.filter(order__in=[18,19]),
 		}
 	return render(request, 'pages/treasure.html', context)
