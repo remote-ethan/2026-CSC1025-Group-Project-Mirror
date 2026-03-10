@@ -23,6 +23,7 @@ def about(request):
         'title': 'About',
         'authors': Author.objects.order_by('last_name'),
         'page_list': Page.objects.all(),
+				"references": Reference.objects.filter(order__in=[21]),
     }
     return render(request, 'pages/about.html', context)
 
