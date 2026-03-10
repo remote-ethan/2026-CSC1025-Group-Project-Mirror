@@ -31,6 +31,7 @@ def prices(request):
         "title": "Prices",
         "prices": Price.objects.all(),
         "page_list": Page.objects.all(),  # Nav
+		"references": Reference.objects.filter(order__in=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]),
     }
     return render(request, "pages/prices.html", context)
 
@@ -56,7 +57,8 @@ def contact(request):
 	context = {
 		'form': form,
 		'page_list': Page.objects.all(),
-		'submitted': submitted
+		'submitted': submitted,
+		"references": Reference.objects.filter(order__in=[19, 20, 21]),
 	}
 	return render(request, 'pages/contact.html', context)
 

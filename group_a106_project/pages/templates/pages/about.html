@@ -12,4 +12,25 @@
       </li>
     {% endfor %}
   </ul>
+
+  <aside class="page-meta">
+    <h3>Authors</h3>
+    <ul>
+        <li>Conroy, Ethan</li>
+    </ul>
+</aside>
+
+<aside class="page-meta">
+    <h3>References</h3>
+    <ul style="list-style: none; padding: 0;">
+        {% for ref in references %}
+        <li>
+            [{{ ref.order }}] {{ ref.authors }} ({{ ref.year }}).
+            <em>{{ ref.title }}</em>.
+            {{ ref.source }}.
+            {% if ref.url %}<a href="{{ ref.url }}">{{ ref.url }}</a>{% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</aside>
 {% endblock %}

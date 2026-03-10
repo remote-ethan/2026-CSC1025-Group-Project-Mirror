@@ -2,14 +2,21 @@
 {% block title %}<title>References</title>{% endblock %}
 {% block main_content %}
   <h1>References</h1>
-  <ul class="reference-list">
+  <ul style="list-style: none; padding: 0;">
     {% for ref in references %}
       <li>
-        {{ ref.authors }} ({{ ref.year }}).
+        [{{ ref.order }}] {{ ref.authors }} ({{ ref.year }}).
         <em>{{ ref.title }}</em>.
         {{ ref.source }}.
         {% if ref.url %}<a href="{{ ref.url }}">{{ ref.url }}</a>{% endif %}
       </li>
     {% endfor %}
   </ul>
+<aside class="page-meta">
+    <h3>Authors</h3>
+    <ul>
+        <li>Conroy, Ethan</li>
+        <li>Senel, Elvan</li>
+    </ul>
+</aside>
 {% endblock %}

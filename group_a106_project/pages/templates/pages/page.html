@@ -17,18 +17,18 @@
 {% endif %}
 
 {% if references %}
-<aside class="page-meta">
+<aside class="page-meta"> <!-- Using this for hardcoded pages to use database references-->
     <h3>References</h3>
-    <ol>
+    <ul style="list-style: none; padding: 0;">
         {% for ref in references %}
         <li>
-            {{ ref.authors }} ({{ ref.year }}).
+            [{{ ref.order }}] {{ ref.authors }} ({{ ref.year }}).
             <em>{{ ref.title }}</em>.
             {{ ref.source }}.
             {% if ref.url %}<a href="{{ ref.url }}">{{ ref.url }}</a>{% endif %}
         </li>
         {% endfor %}
-    </ol>
+    </ul>
 </aside>
 {% endif %}
 {% endblock %}
