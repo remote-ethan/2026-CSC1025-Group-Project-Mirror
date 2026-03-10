@@ -1,8 +1,8 @@
 from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponseRedirect
 from django.core.mail import send_mail, get_connection
-
-from .models import Page, Price, Reference
+import random
+from .models import Page, Price, Reference, Author
 from .forms import InformationRequestForm
 
 
@@ -18,6 +18,13 @@ def index(request, pagename="home"):
     }
     return render(request, "pages/page.html", context)
 
+def about(request):
+    context = {
+        'title': 'About',
+        'authors': Author.objects.order_by('last_name'),
+        'page_list': Page.objects.all(),
+    }
+    return render(request, 'pages/about.html', context)
 
 def prices(request):
     context = {
@@ -61,47 +68,24 @@ def references(request):
     }
     return render(request, 'pages/references.html', context)
 
-def hidden_treasure(request, first, second, third):
-    values = [first, second, third]
+def treasure(request, a, b, c):
+	rng = random.Random(f"{a}{b}{c}") #This should make a seed value
 
-    if all(v.isdigit() for v in values):
-        nums = [int(v) for v in values]
-        score = (nums[0] * nums[1]) + nums[2]
-
-        if score < 20:
-            rating = "Low"
-        elif score < 50:
-            rating = "Medium"
-        else:
-            rating = "High"
-
-        return render(request, "pages/hidden_treasure.html", {
-            "mode": "numbers",
-            "score": score,
-            "rating": rating,
-            "first": first,
-            "second": second,
-            "third": third
-        })
-
-    code = (first + second + third).upper()
-
-    crop_map = {
-        "WHE": "Wheat",
-        "RIC": "Rice",
-        "CRN": "Corn",
-        "MLK": "Milk",
-        "DSL": "Diesel",
-        "FER": "Fertiliser",
-    }
-
-    suggestion = crop_map.get(code, "Unknown Agricultural Resource")
-
-    return render(request, "pages/hidden_treasure.html", {
-        "mode": "letters",
-        "code": code,
-        "suggestion": suggestion,
-        "first": first,
-        "second": second,
-        "third": third
-    })
+	farms = ["Bluebell's", "Charleville's", "Mc Donald's", "Clarkson's"]
+	animals = ["chickens", "cows", "sheep", "pigs", "goats", "horses", "turkeys"]
+	weather = ["sunny", "cloudy", "rainy", "stormy", "windy", "foggy"]
+	crops = ["potatoes", "wheat", "barley", "sugarbeet", "carrots", "cabbage", "oats", "turnips"]
+	
+	report = { #Note: report isnt in the render function so it will need to be called in treasure.html
+			"farm": rng.choice(farms),
+      "animal": rng.choice(animals), #seeding happens here (i.e this should now be unique to the url)
+      "count": rng.randint(1, 100),
+      "crop": rng.choice(crops),
+      "yield": rng.randint(60, 500),
+      "weather" : rng.choice(weather)}
+	context = {
+		"a": a, "b": b, "c": c	,
+		"report": report,
+		"page_list": Page.objects.all(),
+		}
+	return render(request, 'pages/treasure.html', context)

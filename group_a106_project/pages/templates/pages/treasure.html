@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}<title>Farm Report</title>{% endblock %}
+{% block main_content %}
+  <h1>Daily Farm Report</h1>
+  <p>Coordinates: <strong>{{ a }}</strong>, <strong>{{ b }}</strong>, <strong>{{ c }}</strong></p>
+
+  <p>
+    Today on <strong>{{ report.farm }}</strong> farm,
+    the weather is <strong>{{ report.weather }}</strong>.
+    The farmer saw to their <strong>{{ report.count }} {{ report.animal }}</strong>
+    and harvested <strong>{{ report.yield }}kg of {{ report.crop }}</strong>.
+  </p>
+  <p>Try a different url for a different farm!</p>
+{% endblock %}
